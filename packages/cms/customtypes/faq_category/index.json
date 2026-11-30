@@ -1,0 +1,64 @@
+{
+  "format": "custom",
+  "id": "faq_category",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID",
+          "placeholder": "network-and-timetable"
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": "Network and Timetable"
+        }
+      },
+      "group": {
+        "type": "Link",
+        "config": {
+          "label": "Group",
+          "select": "document",
+          "customtypes": ["faq_group"]
+        }
+      },
+      "sort_order": {
+        "type": "Number",
+        "config": {
+          "label": "Sort order",
+          "placeholder": "Lower numbers appear first"
+        }
+      },
+      "target_page": {
+        "type": "Link",
+        "config": {
+          "label": "Link to existing page (optional)",
+          "select": "document",
+          "customtypes": ["content_page"]
+        }
+      }
+    },
+    "Meta": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "Title shown in search results and browser tabs"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "Summary shown in search results (~150-160 characters)"
+        }
+      }
+    }
+  },
+  "label": "FAQ Category",
+  "repeatable": true,
+  "status": true
+}

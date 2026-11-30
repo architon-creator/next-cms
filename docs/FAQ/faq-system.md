@@ -1,5 +1,7 @@
 # FAQ System
 
+> **Update:** the sidebar, footer and `/faq` hub are now data-driven (no per-page slices). See [data-driven-faq.md](./data-driven-faq.md). The matrix below describes the previous slice-based design.
+
 > ⚠️ **This document describes this sandbox repo's own FAQ prototype only.** The real production project has a separate, more advanced FAQ implementation (topic-keyed `Select` fields shared across `FaqAccordion`/`QuestionListSlice`/`QuestionAnswerSlice`, a `FaqTopicProvider` React Context driving fully-derived "current" state, and `router.replace(...?topic=X)` keeping the URL in sync on every click — no manual boolean flags anywhere). That real design supersedes everything below; do not port this doc's model back into the real project, and do not treat this as current guidance for it. Kept here only as a record of an earlier, simpler prototype built while learning these patterns.
 
 The FAQ area is not a single page — it's three levels of `content_page` documents, all built from the same slice library, that link into each other. This doc maps **which component (slice + variation) is used in which zone, at each level**, based on the live content in `next-js-ssr`.

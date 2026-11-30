@@ -1,7 +1,17 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { BreadcrumbsProvider, createClient, PageContext, SliceRenderer } from "cms";
+import {
+  BreadcrumbsProvider,
+  createClient,
+  FaqCategoryPage,
+  FaqQuestionPage,
+  getFaqCategoryPage,
+  getFaqPageUids,
+  getFaqQuestionPage,
+  PageContext,
+  SliceRenderer,
+} from "cms";
 
 import { cn } from "@/lib/utils";
 import { formatLabel } from "@/lib/format-label";
@@ -11,6 +21,15 @@ type PageProps = { params: Promise<{ locale: string; uid: string }> };
 export default async function Page({ params }: PageProps) {
   const { locale, uid } = await params;
   setRequestLocale(locale);
+  // Data-driven FAQ pages (faq_category / faq_question documents) are checked
+  // first, so a FAQ UID always wins over an old hand-built content_page of the
+  // same name. Before those documents exist this finds nothing and falls through.
+  const category = await getFaqCategoryPage(uid);
+  if (category) return <FaqCategoryPage data={category} />;
+
+  const question = await getFaqQuestionPage(uid);
+  if (question) return <FaqQuestionPage data={question} />;
+
   const client = createClient();
   const page = await client.getByUID("content_page", uid).catch(() => notFound());
 
@@ -76,6 +95,26 @@ export default async function Page({ params }: PageProps) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { uid } = await params;
+
+  const category = await getFaqCategoryPage(uid);
+  const question = category ? null : await getFaqQuestionPage(uid);
+  if (category || question) {
+    const title = category
+      ? category.category.metaTitle || category.category.title
+      : question!.question.metaTitle || question!.question.question;
+    const description =
+      (category
+        ? category.category.metaDescription
+        : question!.question.metaDescription) || undefined;
+
+    return {
+      title,
+      description,
+      alternates: { canonical: `/${uid}` },
+      openGraph: { title, description, type: "article" },
+    };
+  }
+
   const client = createClient();
   const page = await client.getByUID("content_page", uid).catch(() => notFound());
 
@@ -95,5 +134,8 @@ export async function generateStaticParams() {
   const client = createClient();
   const pages = await client.getAllByType("content_page");
 
-  return pages.map((page) => ({ uid: page.uid! }));
+  const faqUids = await getFaqPageUids();
+  const uids = new Set([...pages.map((page) => page.uid!), ...faqUids]);
+
+  return [...uids].map((uid) => ({ uid }));
 }

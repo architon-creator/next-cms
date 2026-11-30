@@ -7,6 +7,7 @@ import Callout from "./Callout";
 import DisclosureList from "./DisclosureList";
 import FaqAccordion from "./FaqAccordion";
 import FaqAnswerSwap from "./FaqAnswerSwap";
+import FaqDirectory from "./FaqDirectory";
 import FaqQuestionList from "./FaqQuestionList";
 import FileDownloadList from "./FileDownloadList";
 import ImageBlock from "./ImageBlock";
@@ -46,6 +47,7 @@ const sliceRegistry: Record<string, SliceComponent> = {
   disclosure_list: DisclosureList,
   faq_accordion: FaqAccordion,
   faq_answer_swap: FaqAnswerSwap,
+  faq_directory: FaqDirectory,
   faq_question_list: FaqQuestionList,
   file_download_list: FileDownloadList,
   image_block: ImageBlock,

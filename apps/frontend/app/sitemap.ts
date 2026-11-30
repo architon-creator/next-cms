@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "cms";
+import { createClient, getFaqPageUids } from "cms";
 
 import { routing } from "@/i18n/routing";
 import { getSiteUrl } from "@/lib/site-url";
@@ -14,6 +14,7 @@ function localePath(locale: string, path: string): string {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const client = createClient();
   const pages = await client.getAllByType("content_page");
+  const faqUids = await getFaqPageUids();
   const siteUrl = getSiteUrl();
 
   const entries: MetadataRoute.Sitemap = [];
@@ -23,6 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const page of pages) {
       entries.push({ url: `${siteUrl}${localePath(locale, `/${page.uid}`)}` });
+    }
+
+    for (const uid of faqUids) {
+      entries.push({ url: `${siteUrl}${localePath(locale, `/${uid}`)}` });
     }
   }
 

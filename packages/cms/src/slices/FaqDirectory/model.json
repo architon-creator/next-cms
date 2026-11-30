@@ -1,0 +1,18 @@
+{
+  "description": "The FAQ hub listing: every group with its category links, read live from the faq_group / faq_category documents (no manual links)",
+  "id": "faq_directory",
+  "name": "FaqDirectory",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "All groups, each with its category links",
+      "docURL": "https://prismic.io/docs/slices",
+      "id": "default",
+      "imageUrl": "",
+      "items": {},
+      "name": "Default",
+      "primary": {},
+      "version": "initial"
+    }
+  ]
+}

@@ -105,6 +105,9 @@
             "faq_answer_swap": {
               "type": "SharedSlice"
             },
+            "faq_directory": {
+              "type": "SharedSlice"
+            },
             "faq_question_list": {
               "type": "SharedSlice"
             },

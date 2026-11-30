@@ -1,0 +1,25 @@
+{
+  "format": "custom",
+  "id": "faq_group",
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": "About Reservations"
+        }
+      },
+      "sort_order": {
+        "type": "Number",
+        "config": {
+          "label": "Sort order",
+          "placeholder": "Lower numbers appear first"
+        }
+      }
+    }
+  },
+  "label": "FAQ Group",
+  "repeatable": true,
+  "status": true
+}

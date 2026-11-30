@@ -25,6 +25,7 @@ Entries marked ⚠️ are ported reference copies from the real production proje
 | [`ButtonLink`](ButtonLink/README.md)             | A single centered outline CTA button                                          | `default`                                                 |
 | [`Callout`](Callout/README.md)                   | A bordered, colored box for a note/warning/highlight                          | `default`                                                 |
 | [`DisclosureList`](DisclosureList/README.md)     | One collapsible topic with an optional box, download buttons, and a link      | `default`                                                 |
+| `FaqDirectory` | FAQ hub listing, read live from `faq_group`/`faq_category` documents ([details](../../../docs/FAQ/data-driven-faq.md)) | `default` |
 | [`FaqAnswerSwap`](FaqAnswerSwap/README.md)       | Client-side Q&A card with a related-question switcher (no navigation)         | `default`                                                 |
 | [`FaqAccordion`](FaqAccordion/README.md)         | ⚠️ Ported reference copy — FAQ sidebar topic-switcher + generic Q&A accordion | `default`, `sidebar_nav`                                  |
 | [`FaqQuestionList`](FaqQuestionList/README.md)   | FAQ category/question lists — 5 different layouts                             | `default`, `grid`, `accordion`, `footer_grid`, `withicon` |
