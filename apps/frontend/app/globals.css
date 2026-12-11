@@ -6,6 +6,8 @@
    only appears in packages/ui/src (e.g. Button's bg-primary,
    text-primary-foreground) is silently never generated. */
 @source "../../../packages/ui/src";
+/* Same for the slice components. */
+@source "../../../packages/cms/src";
 /*
  ---break---
  */

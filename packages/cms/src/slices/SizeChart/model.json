@@ -1,0 +1,55 @@
+{
+  "id": "size_chart",
+  "type": "SharedSlice",
+  "name": "SizeChart",
+  "description": "Height x width lookup grids with optional marked examples",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "One or more size charts side by side",
+      "imageUrl": "",
+      "primary": {
+        "height_label": {
+          "type": "Text",
+          "config": { "label": "Height Label", "placeholder": "Height" }
+        },
+        "width_label": {
+          "type": "Text",
+          "config": { "label": "Width Label", "placeholder": "Width" }
+        },
+        "length_label": {
+          "type": "Text",
+          "config": { "label": "Length Label", "placeholder": "Length" }
+        },
+        "charts": {
+          "type": "Group",
+          "config": {
+            "label": "Charts",
+            "repeat": true,
+            "fields": {
+              "heading": {
+                "type": "Text",
+                "config": { "label": "Heading", "placeholder": "Unit (cm)" }
+              },
+              "table": {
+                "type": "Table",
+                "config": { "label": "Table (widths in the last row)" }
+              },
+              "highlights": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlights (height x width)",
+                  "placeholder": "91x76, 60x50"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
